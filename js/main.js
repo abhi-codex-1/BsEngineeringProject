@@ -459,7 +459,7 @@ function initBackToTop() {
   btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 
-/* ── Contact Form Validation ──────────────────────────────── */
+/* ── Contact Form — mailto submission ─────────────────────── */
 function initContactForm() {
   const form = document.getElementById('contactForm');
   if (!form) return;
@@ -509,22 +509,38 @@ function initContactForm() {
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!validateForm()) return;
+
+    const name = document.getElementById('fullName').value.trim();
+    const company = document.getElementById('companyName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const product = document.getElementById('productInterest').value || 'Not specified';
+    const message = document.getElementById('message').value.trim();
+
+    const subject = encodeURIComponent(`New Enquiry from ${name} — B S Engineering`);
+    const body = encodeURIComponent(
+      `Name:             ${name}\n` +
+      `Company:          ${company || '—'}\n` +
+      `Email:            ${email}\n` +
+      `Phone:            ${phone}\n` +
+      `Product Interest: ${product}\n\n` +
+      `Message:\n${message}`
+    );
+
+    // Open the user's email client with all details pre-filled
+    window.location.href = `mailto:bsengineering62@gmail.com?subject=${subject}&body=${body}`;
+
+    // Show success banner on the page
     const btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg> Sending...`;
+    btn.style.display = 'none';
+    const success = document.getElementById('formSuccess');
+    success.classList.add('show');
+    form.reset();
 
     setTimeout(() => {
-      btn.style.display = 'none';
-      const success = document.getElementById('formSuccess');
-      success.classList.add('show');
-      form.reset();
-      setTimeout(() => {
-        success.classList.remove('show');
-        btn.style.display = '';
-        btn.disabled = false;
-        btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Enquiry`;
-      }, 5000);
-    }, 1500);
+      success.classList.remove('show');
+      btn.style.display = '';
+    }, 6000);
   });
 }
 
