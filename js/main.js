@@ -527,8 +527,9 @@ function initContactForm() {
       `Message:\n${message}`
     );
 
-    // Open the user's email client with all details pre-filled
-    window.location.href = `mailto:bsengineering62@gmail.com?subject=${subject}&body=${body}`;
+    // Open Gmail compose in a new tab — bypasses OS default email client
+    const gmailURL = `https://mail.google.com/mail/?view=cm&fs=1&to=bsengineering62%40gmail.com&su=${subject}&body=${body}`;
+    window.open(gmailURL, '_blank');
 
     // Show success banner on the page
     const btn = document.getElementById('submitBtn');
